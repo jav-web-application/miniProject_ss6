@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+  <title>Course App</title>
+</head>
+<body>
+<header>
+  <h1>🎓 Logo Trung Tâm</h1>
+  <p>Slogan: "Học để vươn xa"</p>
+</header>
+<nav>
+  <a th:href="@{/course/list}">Danh sách khóa học</a>
+  <a th:href="@{/consult}">Đăng ký tư vấn</a>
+</nav>
+<section layout:fragment="content"></section>
+</body>
+</html>
