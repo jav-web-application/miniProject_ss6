@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{main-layout}">
+<head>
+    <title>Chi tiết khóa học</title>
+</head>
+<body>
+<section layout:fragment="content">
+    <h2>Chi tiết khóa học: <span th:text="${course.name}"></span></h2>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Mã khóa học</th>
+            <td th:text="${course.code}"></td>
+        </tr>
+        <tr>
+            <th>Tên khóa học</th>
+            <td th:text="${course.name}"></td>
+        </tr>
+        <tr>
+            <th>Giảng viên</th>
+            <td th:text="${course.teacher}"></td>
+        </tr>
+        <tr>
+            <th>Mô tả</th>
+            <td th:text="${course.description}"></td>
+        </tr>
+        <tr>
+            <th>Thời lượng</th>
+            <td th:text="${course.duration} + ' giờ'"></td>
+        </tr>
+        <tr>
+            <th>Học phí</th>
+            <td th:text="${#numbers.formatDecimal(course.fee, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'"></td>
+        </tr>
+        <tr>
+            <th>Trạng thái</th>
+            <td th:text="${course.full ? 'Đã đầy' : 'Còn chỗ'}"></td>
+        </tr>
+        <tr>
+            <th>Số lượng học viên hiện tại</th>
+            <td th:text="${course.studentCount}"></td>
+        </tr>
+        <tr>
+            <th>Ngày bắt đầu</th>
+            <td th:text="${course.startDate}"></td>
+        </tr>
+    </table>
+
+    <br>
+    <a th:href="@{/course/list}">⬅ Quay lại danh sách</a> |
+    <a th:href="@{'/course/edit/' + ${course.code}}">Chỉnh sửa thông tin</a>
+</section>
+</body>
+</html>
